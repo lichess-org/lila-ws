@@ -38,7 +38,7 @@ lazy val `lila-ws` = project
       "com.github.lichess-org.scalachess" %% "scalachess" % chessVersion,
       "com.github.lichess-org.scalachess" %% "scalachess-play-json" % chessVersion,
       "org.apache.pekko" %% "pekko-actor-typed" % pekkoVersion,
-      "com.typesafe.scala-logging" %% "scala-logging" % "3.9.6",
+      "com.typesafe.scala-logging" %% "scala-logging" % "4.0.0",
       "com.github.blemale" %% "scaffeine" % "5.3.0" % "compile",
       "com.github.ben-manes.caffeine" % "caffeine" % "3.3.1" % "compile",
       "ch.qos.logback" % "logback-classic" % "1.6.8",
