@@ -130,7 +130,7 @@ object LilaIn:
   case class RoundOnlines(many: Iterable[RoundCrowd.OutputForLila]) extends Round:
     private def one(r: RoundCrowd.OutputForLila): String =
       if r.isEmpty then r.roomId.value
-      else s"${r.roomId}${boolean(r.players.white)}${boolean(r.players.black)}"
+      else s"${r.roomId}${boolean(r.players.white)}${boolean(r.players.black)}${boolean(r.watchers)}"
     def write = s"r/ons ${commas(many.map(one))}"
 
   case class RoundLatency(millis: Int) extends Round:
