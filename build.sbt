@@ -41,7 +41,7 @@ lazy val `lila-ws` = project
       "com.typesafe.scala-logging" %% "scala-logging" % "4.0.0",
       "com.github.blemale" %% "scaffeine" % "5.3.0" % "compile",
       "com.github.ben-manes.caffeine" % "caffeine" % "3.3.1" % "compile",
-      "ch.qos.logback" % "logback-classic" % "1.6.9",
+      "ch.qos.logback" % "logback-classic" % "1.6.10",
       "org.playframework" %% "play-json" % "3.0.6",
       "io.kamon" %% "kamon-core" % kamonVersion,
       "io.kamon" %% "kamon-influxdb" % kamonVersion,
