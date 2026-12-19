@@ -51,7 +51,7 @@ final class RoundCrowd(
     val outputs = for
       (id, round) <- rounds.underlying.asScala
       if round.players.exists(_ > 0)
-    yield OutputForLila(id, round.players.map(_ > 0))
+    yield OutputForLila(id, round.players.map(_ > 0), round.room.users.nonEmpty)
     logger.info(s"Emitting rounds with online players: ${outputs.size}")
     outputs
       .grouped(1024)
@@ -77,10 +77,10 @@ object RoundCrowd:
 
   case class Output(roomId: RoomId, users: Iterable[User.Id], players: ByColor[Int]):
     val size = users.size
-    def forLila = OutputForLila(roomId, players.map(_ > 0))
+    def forLila = OutputForLila(roomId, players.map(_ > 0), size > 0)
 
-  case class OutputForLila(roomId: RoomId, players: ByColor[Boolean]):
-    def isEmpty = !players.white && !players.black
+  case class OutputForLila(roomId: RoomId, players: ByColor[Boolean], watchers: Boolean):
+    def isEmpty = !players.white && !players.black && !watchers
 
   def outputOf(roomId: RoomId, round: RoundState) = Output(
     roomId = roomId,
