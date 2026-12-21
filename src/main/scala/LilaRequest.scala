@@ -2,7 +2,6 @@ package lila.ws
 
 import com.github.benmanes.caffeine.cache.RemovalCause
 import com.github.blemale.scaffeine.Scaffeine
-import com.typesafe.scalalogging.Logger
 
 import java.util.concurrent.atomic.AtomicInteger
 
@@ -13,9 +12,9 @@ object LilaRequest:
 
   private val inFlight = Scaffeine()
     .expireAfterWrite(10.seconds)
-    .removalListener: (id, _, cause) =>
+    .removalListener[Int, Promise[String]]: (id, promise, cause) =>
       if cause != RemovalCause.EXPLICIT then
-        logger.warn(s"$id removed: $cause")
+        promise.failure(new Exception(s"Request $id expired: $cause"))
         Monitor.redis.request.expired(cause.toString)
     .build[Int, Promise[String]]()
   private val asMap = inFlight.asMap()
@@ -33,5 +32,3 @@ object LilaRequest:
 
   def monitorInFlight() =
     Monitor.redis.request.inFlight(inFlight.estimatedSize().toInt)
-
-  private val logger = Logger(getClass)

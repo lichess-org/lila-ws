@@ -107,12 +107,16 @@ final class Controller(
 
   private def roundFrom(id: Game.AnyId, req: Req): Future[Either[Option[SocketVersion], JsonString]] =
     if req.isLichessMobile || req.header.queryParameter("load").contains("true") then
-      LilaRequest
+      val fu = LilaRequest
         .send[JsonString](
           reqId => services.lila.round(ipc.LilaIn.RoundGet(reqId, id, req.user)),
           JsonString(_)
         )
         .map(Right(_))(using parasitic)
+      fu.failed.foreach:
+        case e: Exception => logger.warn(s"request failed: ${e.getMessage} $req")
+        case _ => ()
+      fu
     else Future.successful(Left(fromVersion(req.header)))
 
   def roundWatch(id: Game.Id, header: RequestHeader) =
